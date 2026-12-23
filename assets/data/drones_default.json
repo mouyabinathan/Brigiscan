@@ -1,0 +1,35 @@
+[
+  {
+    "id": "sparrow-s4",
+    "name": "Sparrow S4",
+    "label": "Léger",
+    "description": "Compact et agile pour le repérage rapide des petites parcelles.",
+    "endurance_min": 28,
+    "speed_kmh": 72,
+    "camera_mp": 24,
+    "rotors": 4,
+    "active": true
+  },
+  {
+    "id": "kestrel-h6",
+    "name": "Kestrel H6",
+    "label": "Équilibré",
+    "description": "Six rotors et un capteur multispectral polyvalent.",
+    "endurance_min": 38,
+    "speed_kmh": 64,
+    "camera_mp": 48,
+    "rotors": 6,
+    "active": true
+  },
+  {
+    "id": "condor-x8",
+    "name": "Condor X8",
+    "label": "Grandes fermes",
+    "description": "Cartographie des exploitations entières en un seul vol.",
+    "endurance_min": 45,
+    "speed_kmh": 50,
+    "camera_mp": 61,
+    "rotors": 8,
+    "active": true
+  }
+]

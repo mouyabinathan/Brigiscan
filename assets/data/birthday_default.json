@@ -1,0 +1,11 @@
+{
+  "id": "founder-birthday",
+  "enabled": true,
+  "month": 12,
+  "day": 30,
+  "title": "Joyeux anniversaire !",
+  "name": "Monsieur Gaëtan MVIBUNDULU",
+  "message": "Toute l'équipe Brigi+ Scan vous souhaite une merveilleuse journée.",
+  "maxParticles": 150,
+  "sound": false
+}

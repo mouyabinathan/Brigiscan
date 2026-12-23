@@ -28,10 +28,15 @@
   - Thème clair et sombre complet (§5.1) avec contrôleur Riverpod persisté via `shared_preferences` (EF-85).
   - Composants `PrimaryButton` et `PlaceholderScreen`, routeur `go_router` (`app_router.dart`), point d'entrée `lib/main.dart` (`ProviderScope`, `ScreenUtilInit` 390×844, portrait forcé) et test smoke mis à jour.
   - Validé dans Chrome avec `flutter run -d chrome --release` (en français).
-- **Étape 3 (fichiers créés, en attente de `analyze` / `test` / commit par Nathan)** :
+- **Étape 3** :
   - Écran **Splash** animé (EF-84) : logo low-poly `BrigiDroneLogo` (`CustomPainter`), fond dégradé menthe → bleu ciel (adapté au mode sombre), barre de progression fluide (~2 s), pause/reprise en arrière-plan, respect de « Réduire les animations ».
   - Règle annuelle d'anniversaire (`lib/features/birthday/domain/birthday_rule.dart`) et `currentDateProvider` pour des tests déterministes.
   - Tests unitaires (`test/birthday_rule_test.dart`) et tests widget de redirection du Splash (23 déc. → Accueil, 30 déc. → Anniversaire).
+  - Commit effectué (`bfcdc6c`, 7 fichiers).
+- **Étape 4 (fichiers créés, à appliquer sur Supabase par Nathan)** :
+  - Migration SQL versionnée : `supabase/migrations/20261223000001_initial_schema.sql` (6 tables, triggers profil/rôle, fonctions `SECURITY DEFINER`, RLS complète sur toutes les tables, RPC `get_my_flight_stats`).
+  - Données initiales idempotentes : `supabase/seed.sql` (3 drones, ferme `North Wheat`, annonce 30/12, procédure sécurisée pour le compte enseignant sans mot de passe dans Git).
+  - Fichiers JSON de repli hors ligne dans `assets/data/` (`birthday_default.json`, `drones_default.json`, `farm_default.json`) déclarés dans `pubspec.yaml`.
 - Vérification de compatibilité des packages prévus pour Flutter `3.50.2` / Dart `3.14.2` (notamment migration `material_ui`).
 
 ## Reste à faire
@@ -39,8 +44,8 @@
 ### Aujourd'hui (objectif initial)
 - [x] Étape 1 : Projet Flutter, `.gitignore`, `SUIVI.md`, `git init -b main` et premier commit (`af8ed43`).
 - [x] Étape 2 : Structure *feature-first*, packages, thème clair/sombre, navigation, textes 100 % français et vérification visuelle sur Chrome.
-- [ ] Étape 3 : Lancer `flutter analyze`, `flutter test`, vérifier le Splash et commiter.
-- [ ] Étape 4 : Projet Supabase (schéma SQL, RLS, `seed.sql`, migrations versionnées).
+- [x] Étape 3 : Écran de démarrage Splash et règle annuelle d'anniversaire (`bfcdc6c`).
+- [ ] Étape 4 : Créer le projet Supabase gratuit, exécuter la migration + le seed, vérifier RLS, puis commiter.
 - [ ] Étape 5 : Connexion Flutter ↔ Supabase sans clé secrète dans Git (`--dart-define-from-file`).
 
 ### Suite du projet (priorités hautes d'abord)
@@ -64,5 +69,5 @@
 
 ## Prochaine étape
 
-1. Nathan exécute `flutter analyze`, `flutter test` et commit l'étape 3 (optionnel : aperçu via `flutter run -d chrome --release`).
-2. Passer à l'**Étape 4** (après accord de Nathan) : projet Supabase gratuit — schéma SQL (§4.5), règles RLS (EB-04), fonctions RPC de base et `seed.sql` (EB-06).
+1. Nathan crée son projet Supabase gratuit, exécute la migration SQL et `seed.sql`, crée un compte enseignant de test (sans mettre de mot de passe dans Git), puis lance `flutter analyze`, `flutter test` et commit l'étape 4.
+2. Passer à l'**Étape 5** (après accord de Nathan) : connexion Flutter ↔ Supabase via `supabase_flutter` et configuration hors Git (`env.json` + `--dart-define-from-file`).

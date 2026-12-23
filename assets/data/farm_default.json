@@ -1,0 +1,69 @@
+{
+  "id": "default-farm",
+  "name": "Ferme Brigi+ Nord",
+  "config": {
+    "helipad": { "x": 0.16, "y": 0.80, "radius": 0.055 },
+    "pond": { "x": 0.78, "y": 0.74, "rx": 0.11, "ry": 0.07 },
+    "paths": [
+      [ { "x": 0.16, "y": 0.80 }, { "x": 0.50, "y": 0.62 }, { "x": 0.50, "y": 0.25 } ],
+      [ { "x": 0.18, "y": 0.56 }, { "x": 0.82, "y": 0.56 } ]
+    ],
+    "trees": [
+      { "x": 0.08, "y": 0.22, "scale": 1.0 },
+      { "x": 0.11, "y": 0.42, "scale": 0.9 },
+      { "x": 0.88, "y": 0.20, "scale": 1.1 },
+      { "x": 0.91, "y": 0.48, "scale": 0.95 },
+      { "x": 0.64, "y": 0.84, "scale": 0.85 },
+      { "x": 0.36, "y": 0.86, "scale": 0.9 }
+    ],
+    "fields": [
+      {
+        "id": "north-wheat",
+        "name": "North Wheat",
+        "crop": "Blé",
+        "x": 0.20,
+        "y": 0.14,
+        "width": 0.58,
+        "height": 0.36,
+        "color": "#D9B64E"
+      }
+    ],
+    "explorationPath": [
+      { "x": 0.16, "y": 0.80 },
+      { "x": 0.22, "y": 0.55 },
+      { "x": 0.76, "y": 0.58 },
+      { "x": 0.74, "y": 0.26 },
+      { "x": 0.26, "y": 0.22 },
+      { "x": 0.22, "y": 0.34 }
+    ],
+    "anomalies": [
+      {
+        "id": "anom-pest-1",
+        "type": "pest",
+        "fieldName": "North Wheat",
+        "label": "Foyer de parasites détecté · North Wheat",
+        "x": 0.38,
+        "y": 0.25,
+        "radius": 0.045
+      },
+      {
+        "id": "anom-unhealthy-1",
+        "type": "unhealthy",
+        "fieldName": "North Wheat",
+        "label": "Culture affaiblie détectée · North Wheat",
+        "x": 0.61,
+        "y": 0.32,
+        "radius": 0.05
+      },
+      {
+        "id": "anom-other-1",
+        "type": "other",
+        "fieldName": "North Wheat",
+        "label": "Stress hydrique détecté · North Wheat",
+        "x": 0.49,
+        "y": 0.41,
+        "radius": 0.04
+      }
+    ]
+  }
+}
