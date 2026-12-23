@@ -27,14 +27,19 @@
   - Textes centralisés et passés intégralement en français dans `lib/core/constants/app_strings.dart`.
   - Thème clair et sombre complet (§5.1) avec contrôleur Riverpod persisté via `shared_preferences` (EF-85).
   - Composants `PrimaryButton` et `PlaceholderScreen`, routeur `go_router` (`app_router.dart`), point d'entrée `lib/main.dart` (`ProviderScope`, `ScreenUtilInit` 390×844, portrait forcé) et test smoke mis à jour.
+  - Validé dans Chrome avec `flutter run -d chrome --release` (en français).
+- **Étape 3 (fichiers créés, en attente de `analyze` / `test` / commit par Nathan)** :
+  - Écran **Splash** animé (EF-84) : logo low-poly `BrigiDroneLogo` (`CustomPainter`), fond dégradé menthe → bleu ciel (adapté au mode sombre), barre de progression fluide (~2 s), pause/reprise en arrière-plan, respect de « Réduire les animations ».
+  - Règle annuelle d'anniversaire (`lib/features/birthday/domain/birthday_rule.dart`) et `currentDateProvider` pour des tests déterministes.
+  - Tests unitaires (`test/birthday_rule_test.dart`) et tests widget de redirection du Splash (23 déc. → Accueil, 30 déc. → Anniversaire).
 - Vérification de compatibilité des packages prévus pour Flutter `3.50.2` / Dart `3.14.2` (notamment migration `material_ui`).
 
 ## Reste à faire
 
 ### Aujourd'hui (objectif initial)
 - [x] Étape 1 : Projet Flutter, `.gitignore`, `SUIVI.md`, `git init -b main` et premier commit (`af8ed43`).
-- [ ] Étape 2 : Revérifier `flutter analyze` et `flutter test` après le passage des textes en français, puis commiter.
-- [ ] Étape 3 : Écran de démarrage (Splash, EF-84).
+- [x] Étape 2 : Structure *feature-first*, packages, thème clair/sombre, navigation, textes 100 % français et vérification visuelle sur Chrome.
+- [ ] Étape 3 : Lancer `flutter analyze`, `flutter test`, vérifier le Splash et commiter.
 - [ ] Étape 4 : Projet Supabase (schéma SQL, RLS, `seed.sql`, migrations versionnées).
 - [ ] Étape 5 : Connexion Flutter ↔ Supabase sans clé secrète dans Git (`--dart-define-from-file`).
 
@@ -52,11 +57,12 @@
 ## Erreurs connues / Points de vigilance
 
 - **Flutter 3.50.2 / `material_ui`** : `package:flutter/material.dart` est déprécié au profit de `package:material_ui/material_ui.dart` ; vérifier la compatibilité de chaque package tiers avant ajout (risque de conflit de types).
+- **Out of memory Chrome debug** : `flutter run -d chrome` en mode debug peut crasher (`runtime/vm/zone.cc: Out of memory`) sur ce PC. Solution validée : utiliser `flutter run -d chrome --release` pour les aperçus visuels, et `flutter analyze` / `flutter test` pour la validation rapide.
 - **SDK Android absent** : build APK à prévoir via Android Studio ou GitHub Actions.
 - **Contradiction cahier des charges (§1.5 vs §8)** : tranchée côté produit en faveur du **français intégral** (§1.5) — à mentionner simplement au professeur lors de la soutenance si besoin.
 - **Données catalogue à compléter** : caractéristiques du *Sparrow S4* non fournies ; valeurs du *Condor X8* à confirmer sur la vidéo.
 
 ## Prochaine étape
 
-1. Nathan relance `flutter analyze`, `flutter test` et commit l'étape 2.
-2. Passer à l'**Étape 3** (après accord de Nathan) : écran de démarrage **Splash** animé (EF-84) avec le logo Brigi+ Scan.
+1. Nathan exécute `flutter analyze`, `flutter test` et commit l'étape 3 (optionnel : aperçu via `flutter run -d chrome --release`).
+2. Passer à l'**Étape 4** (après accord de Nathan) : projet Supabase gratuit — schéma SQL (§4.5), règles RLS (EB-04), fonctions RPC de base et `seed.sql` (EB-06).

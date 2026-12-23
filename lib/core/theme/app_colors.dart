@@ -26,8 +26,13 @@ abstract final class AppColors {
   // Dark theme surfaces & text (§5.1)
   static const Color darkBackground = Color(0xFF121A16);
   static const Color darkSurface = Color(0xFF1E2B25);
+  static const Color darkSkyEnd = Color(0xFF173632);
   static const Color textPrimaryDark = Color(0xFFE8F0EA);
   static const Color textSecondaryDark = Color(0xFFA7B5AC);
   static const Color accentGreenDark = Color(0xFF5FBF8F);
   static const Color disabledGreenDark = Color(0xFF345E4A);
+
+  // Drone illustration details (§5.4)
+  static const Color droneArm = Color(0xFF24322B);
+  static const Color droneLightHighlight = Color(0xFFFFD166);
 }
