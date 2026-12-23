@@ -8,6 +8,7 @@ import 'core/constants/app_strings.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_controller.dart';
+import 'data/remote/supabase_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -18,11 +19,13 @@ Future<void> main() async {
   ]);
 
   final prefs = await SharedPreferences.getInstance();
+  final initialSupabaseStatus = await SupabaseService.initializeIfConfigured();
 
   runApp(
     ProviderScope(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
+        initialSupabaseStatusProvider.overrideWithValue(initialSupabaseStatus),
       ],
       child: const BrigiPlusScanApp(),
     ),

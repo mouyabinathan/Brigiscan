@@ -33,10 +33,16 @@
   - Règle annuelle d'anniversaire (`lib/features/birthday/domain/birthday_rule.dart`) et `currentDateProvider` pour des tests déterministes.
   - Tests unitaires (`test/birthday_rule_test.dart`) et tests widget de redirection du Splash (23 déc. → Accueil, 30 déc. → Anniversaire).
   - Commit effectué (`bfcdc6c`, 7 fichiers).
-- **Étape 4 (fichiers créés, à appliquer sur Supabase par Nathan)** :
+- **Étape 4** :
+  - Projet Supabase gratuit `brigi-plus-scan` créé par Nathan.
   - Migration SQL versionnée : `supabase/migrations/20261223000001_initial_schema.sql` (6 tables, triggers profil/rôle, fonctions `SECURITY DEFINER`, RLS complète sur toutes les tables, RPC `get_my_flight_stats`).
   - Données initiales idempotentes : `supabase/seed.sql` (3 drones, ferme `North Wheat`, annonce 30/12, procédure sécurisée pour le compte enseignant sans mot de passe dans Git).
   - Fichiers JSON de repli hors ligne dans `assets/data/` (`birthday_default.json`, `drones_default.json`, `farm_default.json`) déclarés dans `pubspec.yaml`.
+- **Étape 5 (fichiers créés, en attente de `flutter pub add supabase_flutter` / `env.json` local / test / commit)** :
+  - `env.example.json` versionné sans aucune clé réelle (`env.json` reste ignoré par `.gitignore`).
+  - `lib/core/config/supabase_config.dart` (`String.fromEnvironment`, validation HTTPS).
+  - `lib/data/remote/supabase_service.dart` (initialisation non bloquante hors ligne, `checkHealth` léger limit 1 timeout 5 s, providers Riverpod).
+  - Indicateur discret d'état Supabase sur `HomeScreen` + tests unitaires `test/supabase_config_test.dart`.
 - Vérification de compatibilité des packages prévus pour Flutter `3.50.2` / Dart `3.14.2` (notamment migration `material_ui`).
 
 ## Reste à faire
@@ -45,8 +51,8 @@
 - [x] Étape 1 : Projet Flutter, `.gitignore`, `SUIVI.md`, `git init -b main` et premier commit (`af8ed43`).
 - [x] Étape 2 : Structure *feature-first*, packages, thème clair/sombre, navigation, textes 100 % français et vérification visuelle sur Chrome.
 - [x] Étape 3 : Écran de démarrage Splash et règle annuelle d'anniversaire (`bfcdc6c`).
-- [ ] Étape 4 : Créer le projet Supabase gratuit, exécuter la migration + le seed, vérifier RLS, puis commiter.
-- [ ] Étape 5 : Connexion Flutter ↔ Supabase sans clé secrète dans Git (`--dart-define-from-file`).
+- [x] Étape 4 : Projet Supabase gratuit, schéma SQL, RLS, `seed.sql` et JSON locaux de repli.
+- [ ] Étape 5 : Installer `supabase_flutter`, créer `env.json` local (hors Git), vérifier la connexion, `flutter analyze`, `flutter test` et commiter.
 
 ### Suite du projet (priorités hautes d'abord)
 - [ ] Annonce d'anniversaire annuelle du 30 décembre (EF-90 à EF-101) — échéance symbolique 30 déc.
@@ -69,5 +75,5 @@
 
 ## Prochaine étape
 
-1. Nathan crée son projet Supabase gratuit, exécute la migration SQL et `seed.sql`, crée un compte enseignant de test (sans mettre de mot de passe dans Git), puis lance `flutter analyze`, `flutter test` et commit l'étape 4.
-2. Passer à l'**Étape 5** (après accord de Nathan) : connexion Flutter ↔ Supabase via `supabase_flutter` et configuration hors Git (`env.json` + `--dart-define-from-file`).
+1. Nathan installe `supabase_flutter`, crée `env.json` en local (non suivi par Git), vérifie `flutter analyze`, `flutter test`, teste l'indicateur « Supabase connecté » via Chrome release, puis commit l'étape 5.
+2. Objectif d'aujourd'hui terminé ! Ensuite (selon l'accord de Nathan) : **Authentification Supabase** (inscription, connexion, session persistante — EF-110 à EF-112) ou **Annonce d'anniversaire du 30 décembre** (EF-90 à EF-101, échéance symbolique dans 7 jours !).

@@ -43,6 +43,14 @@ abstract final class AppStrings {
   static const String historySubtitle =
       'Historique des vols et rapports de scan.';
 
+  // État backend Supabase (EB-10, EB-12)
+  static const String backendUnconfigured = 'Mode local (Supabase non configuré)';
+  static const String backendInitialized = 'Vérification Supabase…';
+  static const String backendConnected = 'Supabase connecté';
+  static const String backendOffline =
+      'Serveur Supabase injoignable ou en pause (mode hors ligne actif)';
+  static const String retryConnection = 'Tester la connexion';
+
   // Annonce d'anniversaire par défaut (français — §3.10 & §4.6)
   static const String birthdayTitle = 'Joyeux anniversaire !';
   static const String birthdayRecipient = 'Monsieur Gaëtan MVIBUNDULU';
