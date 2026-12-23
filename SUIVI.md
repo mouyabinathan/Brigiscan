@@ -10,7 +10,7 @@
 - **Environnement** : Windows 10, Flutter 3.50.2 (stable), Dart 3.14.2, Chrome
 - **Cibles** : Android (APK obligatoire) + Web (Chrome pour dev rapide)
 - **Budget** : 0 $ (Supabase gratuit)
-- **Langue** : Interface en anglais, annonce d'anniversaire en français (point à confirmer avec le professeur : §1.5 vs §8)
+- **Langue** : **100 % français** (interface, menus, boutons, messages, notifications, paramètres et annonce d'anniversaire — conforme au §1.5, décision confirmée par Nathan).
 
 ## Fait
 
@@ -19,13 +19,21 @@
 - Création du projet Flutter `brigi_plus_scan` (`--org cg.eces.brigiscan --platforms android,web .`).
   - Note Flutter 3.50.2 : le projet inclut `material_ui: ^1.1.0` et `flutter_lints: ^6.0.0`.
 - Ajout des règles d'exclusion de secrets et exports DB dans `.gitignore`.
-- Création de `SUIVI.md`.
+- Initialisation du dépôt Git (`git init -b main`) et premier commit (`af8ed43`, 36 fichiers, `Cahier_des_charges_Brigi+Scan_v2.0.pdf` versionné).
+- Analyse statique initiale réussie (`flutter analyze` : *No issues found!*).
+- **Étape 2** :
+  - Arborescence *feature-first* (§7.2) : `lib/core/{constants,theme,widgets,router}`, `lib/data/{models,remote,local}`, `lib/features/{splash,birthday,auth,home,drone_selection,preflight,flight,scanning,history}`, `supabase/migrations/`, `assets/{data,images,models}/`.
+  - Packages installés (`flutter_riverpod`, `go_router`, `flutter_screenutil`, `shared_preferences`) et validés (`flutter analyze` OK, `flutter test` : *All tests passed!*).
+  - Textes centralisés et passés intégralement en français dans `lib/core/constants/app_strings.dart`.
+  - Thème clair et sombre complet (§5.1) avec contrôleur Riverpod persisté via `shared_preferences` (EF-85).
+  - Composants `PrimaryButton` et `PlaceholderScreen`, routeur `go_router` (`app_router.dart`), point d'entrée `lib/main.dart` (`ProviderScope`, `ScreenUtilInit` 390×844, portrait forcé) et test smoke mis à jour.
+- Vérification de compatibilité des packages prévus pour Flutter `3.50.2` / Dart `3.14.2` (notamment migration `material_ui`).
 
 ## Reste à faire
 
 ### Aujourd'hui (objectif initial)
-- [ ] Installer/configurer Git sur la machine, initialiser le dépôt (`git init -b main`) et faire le premier commit.
-- [ ] Étape 2 : Structure des dossiers *feature-first* (§7.2), packages compatibles (Riverpod, go_router, flutter_screenutil, etc.), thème clair/sombre, navigation.
+- [x] Étape 1 : Projet Flutter, `.gitignore`, `SUIVI.md`, `git init -b main` et premier commit (`af8ed43`).
+- [ ] Étape 2 : Revérifier `flutter analyze` et `flutter test` après le passage des textes en français, puis commiter.
 - [ ] Étape 3 : Écran de démarrage (Splash, EF-84).
 - [ ] Étape 4 : Projet Supabase (schéma SQL, RLS, `seed.sql`, migrations versionnées).
 - [ ] Étape 5 : Connexion Flutter ↔ Supabase sans clé secrète dans Git (`--dart-define-from-file`).
@@ -43,12 +51,12 @@
 
 ## Erreurs connues / Points de vigilance
 
-- **Git absent du `PATH`** : impossible d'exécuter `git init` et le commit de l'étape 1 pour l'instant. À installer/configurer par Nathan.
+- **Flutter 3.50.2 / `material_ui`** : `package:flutter/material.dart` est déprécié au profit de `package:material_ui/material_ui.dart` ; vérifier la compatibilité de chaque package tiers avant ajout (risque de conflit de types).
 - **SDK Android absent** : build APK à prévoir via Android Studio ou GitHub Actions.
-- **Contradiction cahier des charges (§1.5 vs §8)** : langue de l'interface (français vs anglais) à confirmer avec l'enseignant.
+- **Contradiction cahier des charges (§1.5 vs §8)** : tranchée côté produit en faveur du **français intégral** (§1.5) — à mentionner simplement au professeur lors de la soutenance si besoin.
 - **Données catalogue à compléter** : caractéristiques du *Sparrow S4* non fournies ; valeurs du *Condor X8* à confirmer sur la vidéo.
 
 ## Prochaine étape
 
-1. Installer/activer Git (puis `git init -b main` + premier commit) **et/ou** confirmer la configuration de Git.
-2. Passer à l'**Étape 2** : structure des dossiers *feature-first* (§7.2), vérification et ajout des packages compatibles avec Flutter `3.50.2` (`flutter_riverpod`, `go_router`, `flutter_screenutil`, etc.), thème clair/sombre et navigation de base.
+1. Nathan relance `flutter analyze`, `flutter test` et commit l'étape 2.
+2. Passer à l'**Étape 3** (après accord de Nathan) : écran de démarrage **Splash** animé (EF-84) avec le logo Brigi+ Scan.
