@@ -24,7 +24,7 @@ void main() {
     );
   }
 
-  testWidgets('Splash displays logo title and navigates to Home on normal day',
+  testWidgets('Splash navigates to Auth on normal day when signed out',
       (WidgetTester tester) async {
     await pumpAppWithDate(tester, DateTime(2026, 12, 23));
 
@@ -35,7 +35,23 @@ void main() {
     await tester.pump(SplashScreen.displayDuration);
     await tester.pumpAndSettle();
 
-    expect(find.text(AppStrings.homeTitle), findsWidgets);
+    expect(find.text(AppStrings.signInAction), findsOneWidget);
+    expect(find.text(AppStrings.continueOffline), findsOneWidget);
+  });
+
+  testWidgets('User can continue offline from Auth to Home',
+      (WidgetTester tester) async {
+    await pumpAppWithDate(tester, DateTime(2026, 12, 23));
+
+    await tester.pump(SplashScreen.displayDuration);
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text(AppStrings.continueOffline));
+    await tester.tap(find.text(AppStrings.continueOffline));
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.newFlight), findsOneWidget);
+    expect(find.text(AppStrings.myFlights), findsOneWidget);
   });
 
   testWidgets('Splash navigates to Birthday on December 30',

@@ -9,8 +9,10 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/theme_controller.dart';
 import '../../../core/widgets/primary_button.dart';
 import '../../../data/remote/supabase_service.dart';
+import '../../auth/presentation/auth_controller.dart';
+import '../../splash/presentation/widgets/brigi_drone_logo.dart';
 
-/// Écran d'accueil temporaire avec test de thème (EF-85) et d'état Supabase (EB-10).
+/// Écran d'accueil principal (EF-114) avec salutation, actions et état Supabase.
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
@@ -24,7 +26,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    // Vérification ponctuelle si Supabase a été initialisé au démarrage.
     final current = ref.read(supabaseStatusProvider);
     if (current == SupabaseConnectionStatus.initialized) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -45,8 +46,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final brightness = theme.brightness;
+    final isDark = theme.brightness == Brightness.dark;
     final status = ref.watch(supabaseStatusProvider);
+    final authState = ref.watch(authControllerProvider);
+    final profile = authState.profile;
+    final greetingName = (profile?.displayName.isNotEmpty ?? false)
+        ? profile!.displayName
+        : 'Pilote';
 
     final (statusLabel, statusColor, statusIcon) = switch (status) {
       SupabaseConnectionStatus.connected => (
@@ -73,56 +79,199 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(AppStrings.homeTitle),
+        title: const Text(AppStrings.appName),
         actions: [
-          IconButton(
-            tooltip: AppStrings.myFlights,
-            onPressed: () => context.go(AppRoutes.history),
-            icon: const Icon(Icons.history_rounded),
-          ),
           IconButton(
             tooltip: AppStrings.toggleTheme,
             onPressed: () => ref
                 .read(themeModeProvider.notifier)
-                .toggleLightDark(brightness),
+                .toggleLightDark(theme.brightness),
             icon: Icon(
-              brightness == Brightness.dark
-                  ? Icons.light_mode_rounded
-                  : Icons.dark_mode_rounded,
+              isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
             ),
           ),
+          IconButton(
+            tooltip: AppStrings.profileTitle,
+            onPressed: () => context.go(AppRoutes.profile),
+            icon: CircleAvatar(
+              radius: 15.r,
+              backgroundColor: theme.colorScheme.primaryContainer,
+              child: Text(
+                profile?.initials ?? 'P',
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: theme.colorScheme.onPrimaryContainer,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ),
+          SizedBox(width: 8.w),
         ],
       ),
       body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.all(24.w),
+        child: SingleChildScrollView(
+          padding: EdgeInsets.all(20.w),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Spacer(),
-              Container(
-                width: 88.r,
-                height: 88.r,
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.primaryContainer,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  Icons.agriculture_rounded,
-                  size: 40.r,
-                  color: theme.colorScheme.primary,
-                ),
-              ),
-              SizedBox(height: 24.h),
               Text(
-                AppStrings.homeTitle,
+                'Bonjour, $greetingName !',
                 style: theme.textTheme.headlineMedium,
-                textAlign: TextAlign.center,
               ),
-              SizedBox(height: 10.h),
+              SizedBox(height: 6.h),
               Text(
                 AppStrings.homeSubtitle,
                 style: theme.textTheme.bodyMedium,
-                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 18.h),
+              Container(
+                padding: EdgeInsets.all(20.w),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: isDark
+                        ? const [AppColors.darkSurface, AppColors.darkSkyEnd]
+                        : const [AppColors.mintLight, AppColors.skyBlue],
+                  ),
+                  borderRadius: BorderRadius.circular(24.r),
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            AppStrings.appTagline,
+                            style: theme.textTheme.titleLarge?.copyWith(
+                              color: isDark
+                                  ? AppColors.textPrimaryDark
+                                  : AppColors.textPrimaryLight,
+                            ),
+                          ),
+                          SizedBox(height: 8.h),
+                          Text(
+                            AppStrings.newFlightSubtitle,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: isDark
+                                  ? AppColors.textSecondaryDark
+                                  : AppColors.textPrimaryLight
+                                      .withValues(alpha: 0.78),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(width: 12.w),
+                    BrigiDroneLogo(
+                      size: 88.r.clamp(72.0, 108.0),
+                      rotorAngle: 0.4,
+                      isDark: isDark,
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 20.h),
+              PrimaryButton(
+                label: AppStrings.newFlight,
+                onPressed: () => context.go(AppRoutes.droneSelection),
+              ),
+              SizedBox(height: 12.h),
+              Card(
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(20.r),
+                  onTap: () => context.go(AppRoutes.history),
+                  child: Padding(
+                    padding: EdgeInsets.all(16.w),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 48.r,
+                          height: 48.r,
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.primaryContainer,
+                            borderRadius: BorderRadius.circular(14.r),
+                          ),
+                          child: Icon(
+                            Icons.history_rounded,
+                            color: theme.colorScheme.primary,
+                            size: 24.r,
+                          ),
+                        ),
+                        SizedBox(width: 14.w),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                AppStrings.myFlights,
+                                style: theme.textTheme.titleMedium,
+                              ),
+                              SizedBox(height: 2.h),
+                              Text(
+                                AppStrings.myFlightsSubtitle,
+                                style: theme.textTheme.bodyMedium,
+                              ),
+                            ],
+                          ),
+                        ),
+                        Icon(
+                          Icons.chevron_right_rounded,
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 12.h),
+              Card(
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(20.r),
+                  onTap: () => context.go(AppRoutes.profile),
+                  child: Padding(
+                    padding: EdgeInsets.all(16.w),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 48.r,
+                          height: 48.r,
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.secondaryContainer,
+                            borderRadius: BorderRadius.circular(14.r),
+                          ),
+                          child: Icon(
+                            Icons.person_outline_rounded,
+                            color: theme.colorScheme.onSecondaryContainer,
+                            size: 24.r,
+                          ),
+                        ),
+                        SizedBox(width: 14.w),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                AppStrings.profileTitle,
+                                style: theme.textTheme.titleMedium,
+                              ),
+                              SizedBox(height: 2.h),
+                              Text(
+                                profile?.role.frenchLabel ?? 'Étudiant',
+                                style: theme.textTheme.bodyMedium,
+                              ),
+                            ],
+                          ),
+                        ),
+                        Icon(
+                          Icons.chevron_right_rounded,
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ),
               SizedBox(height: 20.h),
               Container(
@@ -133,11 +282,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   border: Border.all(color: theme.colorScheme.outlineVariant),
                 ),
                 child: Row(
-                  mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(statusIcon, size: 18.r, color: statusColor),
                     SizedBox(width: 8.w),
-                    Flexible(
+                    Expanded(
                       child: Text(
                         statusLabel,
                         style: theme.textTheme.labelSmall?.copyWith(
@@ -146,8 +294,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ),
                       ),
                     ),
-                    if (status != SupabaseConnectionStatus.unconfigured) ...[
-                      SizedBox(width: 6.w),
+                    if (status != SupabaseConnectionStatus.unconfigured)
                       IconButton(
                         tooltip: AppStrings.retryConnection,
                         visualDensity: VisualDensity.compact,
@@ -162,14 +309,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               )
                             : Icon(Icons.refresh_rounded, size: 18.r),
                       ),
-                    ],
                   ],
                 ),
-              ),
-              const Spacer(),
-              PrimaryButton(
-                label: AppStrings.newFlight,
-                onPressed: () => context.go(AppRoutes.droneSelection),
               ),
             ],
           ),

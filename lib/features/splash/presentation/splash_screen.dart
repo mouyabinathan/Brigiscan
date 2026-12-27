@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/constants/app_routes.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../auth/presentation/auth_controller.dart';
 import '../../birthday/domain/birthday_rule.dart';
 import 'widgets/brigi_drone_logo.dart';
 
@@ -87,8 +88,14 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
       forceShow: kForceShowBirthday,
     );
 
-    // Temporarily routes to Home until Supabase Auth is wired (Step 5+).
-    context.go(showBirthday ? AppRoutes.birthday : AppRoutes.home);
+    if (showBirthday) {
+      context.go(AppRoutes.birthday);
+      return;
+    }
+
+    // Machine à états (§4.3) : splash -> home si session ouverte, sinon auth.
+    final isAuthenticated = ref.read(authControllerProvider).isAuthenticated;
+    context.go(isAuthenticated ? AppRoutes.home : AppRoutes.auth);
   }
 
   @override

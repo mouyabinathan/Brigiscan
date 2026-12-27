@@ -11,22 +11,62 @@ abstract final class AppStrings {
   static const String continueLabel = 'Continuer';
   static const String skip = 'Passer';
   static const String back = 'Retour';
+  static const String save = 'Enregistrer';
   static const String toggleTheme = 'Changer de thème';
 
-  // Écrans temporaires (étape 2)
+  // Splash
   static const String splashTitle = 'Démarrage';
   static const String splashSubtitle = 'Chargement de Brigi+ Scan…';
 
+  // Authentification (EF-110 à EF-112)
   static const String authTitle = 'Connexion';
+  static const String authSignInTab = 'Connexion';
+  static const String authSignUpTab = 'Inscription';
   static const String authSubtitle =
       'Connectez-vous pour enregistrer vos vols et vos rapports.';
+  static const String authSignUpSubtitle =
+      'Créez votre compte pour sauvegarder vos simulations.';
+  static const String authResetTitle = 'Mot de passe oublié';
+  static const String authResetSubtitle =
+      'Saisissez votre adresse e-mail pour recevoir un lien de réinitialisation.';
+  static const String emailLabel = 'Adresse e-mail';
+  static const String emailHint = 'exemple@eces.cg';
+  static const String passwordLabel = 'Mot de passe';
+  static const String passwordHint = 'Au moins 8 caractères';
+  static const String displayNameLabel = 'Nom affiché';
+  static const String displayNameHint = 'Ex. Nathan';
+  static const String signInAction = 'Se connecter';
+  static const String signUpAction = 'Créer mon compte';
+  static const String sendResetLink = 'Envoyer le lien';
+  static const String forgotPassword = 'Mot de passe oublié ?';
+  static const String backToSignIn = 'Retour à la connexion';
+  static const String continueOffline = 'Continuer hors ligne';
+  static const String showPassword = 'Afficher le mot de passe';
+  static const String hidePassword = 'Masquer le mot de passe';
 
+  // Accueil (EF-114)
   static const String homeTitle = 'Accueil';
   static const String homeSubtitle =
       'Prêt pour votre prochain scan agricole.';
   static const String newFlight = 'Nouveau vol';
+  static const String newFlightSubtitle =
+      'Choisir un drone, vérifier et décoller';
   static const String myFlights = 'Mes vols';
+  static const String myFlightsSubtitle =
+      'Historique et rapports de détection';
 
+  // Profil (EF-113)
+  static const String profileTitle = 'Profil';
+  static const String roleLabel = 'Rôle';
+  static const String appearanceLabel = 'Apparence';
+  static const String darkModeLabel = 'Mode sombre';
+  static const String signOutAction = 'Se déconnecter';
+  static const String teacherReadOnlyNote =
+      'Accès enseignant : consultation en lecture seule des vols étudiants.';
+  static const String offlineProfileNote =
+      'Session hors ligne : connectez-vous pour synchroniser vos vols.';
+
+  // Écrans suivants (étapes à venir)
   static const String chooseDroneTitle = 'Choisissez votre drone';
   static const String chooseDroneSubtitle =
       'Comparez les modèles et sélectionnez un drone.';

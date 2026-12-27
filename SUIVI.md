@@ -38,11 +38,21 @@
   - Migration SQL versionnée : `supabase/migrations/20261223000001_initial_schema.sql` (6 tables, triggers profil/rôle, fonctions `SECURITY DEFINER`, RLS complète sur toutes les tables, RPC `get_my_flight_stats`).
   - Données initiales idempotentes : `supabase/seed.sql` (3 drones, ferme `North Wheat`, annonce 30/12, procédure sécurisée pour le compte enseignant sans mot de passe dans Git).
   - Fichiers JSON de repli hors ligne dans `assets/data/` (`birthday_default.json`, `drones_default.json`, `farm_default.json`) déclarés dans `pubspec.yaml`.
-- **Étape 5 (fichiers créés, en attente de `flutter pub add supabase_flutter` / `env.json` local / test / commit)** :
-  - `env.example.json` versionné sans aucune clé réelle (`env.json` reste ignoré par `.gitignore`).
+- **Étape 5** :
+  - `env.example.json` versionné sans aucune clé réelle (`env.json` ignoré par `.gitignore`).
   - `lib/core/config/supabase_config.dart` (`String.fromEnvironment`, validation HTTPS).
-  - `lib/data/remote/supabase_service.dart` (initialisation non bloquante hors ligne, `checkHealth` léger limit 1 timeout 5 s, providers Riverpod).
+  - `lib/data/remote/supabase_service.dart` (initialisation non bloquante hors ligne avec `publishableKey`, `checkHealth` léger limit 1 timeout 5 s, providers Riverpod).
   - Indicateur discret d'état Supabase sur `HomeScreen` + tests unitaires `test/supabase_config_test.dart`.
+  - Validé et fonctionnel avec le vrai projet Supabase.
+- **Étape 6 (fichiers créés, en attente de `analyze` / `test` / commit par Nathan)** :
+  - Modèle `UserProfile` (`lib/data/models/user_profile.dart`) et rôles (`Étudiant`, `Enseignant`, `Administrateur`).
+  - Validation e-mail / mot de passe ≥ 8 caractères et traduction des erreurs Supabase en français (`auth_validators.dart`).
+  - `AuthRepository` (`auth_repository.dart`) et `AuthController` Riverpod 3 (`auth_controller.dart`) avec session persistante, cache local du profil et mode invité hors ligne (§2.1 / §8).
+  - Écran `AuthScreen` (onglets Connexion / Inscription / Mot de passe oublié + bouton *Continuer hors ligne*).
+  - Écran `HomeScreen` complet (EF-114) avec salutation, carte *Brigi+ Scan*, accès *Nouveau vol*, *Mes vols*, *Profil* et badge Supabase.
+  - Écran `ProfileScreen` (EF-113) : édition du nom affiché, rôle, interrupteur thème sombre, déconnexion.
+  - Navigation mise à jour (§4.3) : `Splash → Anniversaire (30/12) → Auth` (si non connecté) ou `Home` (si connecté).
+  - Tests unitaires (`test/auth_validators_test.dart`) et tests widget mis à jour (`test/widget_test.dart`).
 - Vérification de compatibilité des packages prévus pour Flutter `3.50.2` / Dart `3.14.2` (notamment migration `material_ui`).
 
 ## Reste à faire
@@ -52,18 +62,16 @@
 - [x] Étape 2 : Structure *feature-first*, packages, thème clair/sombre, navigation, textes 100 % français et vérification visuelle sur Chrome.
 - [x] Étape 3 : Écran de démarrage Splash et règle annuelle d'anniversaire (`bfcdc6c`).
 - [x] Étape 4 : Projet Supabase gratuit, schéma SQL, RLS, `seed.sql` et JSON locaux de repli.
-- [ ] Étape 5 : Installer `supabase_flutter`, créer `env.json` local (hors Git), vérifier la connexion, `flutter analyze`, `flutter test` et commiter.
+- [x] Étape 5 : Connexion Flutter ↔ Supabase sans clé secrète dans Git.
+- [ ] Étape 6 : Vérifier `flutter analyze`, `flutter test`, tester Auth/Profil/Accueil sur Chrome release, puis commiter.
 
-### Suite du projet (priorités hautes d'abord)
-- [ ] Annonce d'anniversaire annuelle du 30 décembre (EF-90 à EF-101) — échéance symbolique 30 déc.
-- [ ] Auth (inscription, connexion, session, mot de passe oublié) et accueil/profil (EF-110 à EF-114).
-- [ ] Choix du drone (EF-01 à EF-08) et données locales de repli.
-- [ ] Contrôle avant vol séquentiel (EF-10 à EF-17).
-- [ ] Scène de vol 2,5D (Takeoff, Farm exploration, Crop scanning, Camera, Landing).
-- [ ] Tableau de bord de télémétrie, compteurs d'anomalies, pause/reprise.
-- [ ] Historique des vols, rapport détaillé, file hors ligne sans doublon (EF-120 à EF-125).
-- [ ] Génération APK Android (décision : Android Studio ou GitHub Actions).
-- [ ] Tests T-01 à T-28, README complet, rapport de test.
+### Priorités urgentes (J-3 avant le 30 décembre 2026 à 23h59)
+- [ ] Étape 7 : Annonce d'anniversaire animée du 30 décembre (EF-90 à EF-101) avec lecture `announcements` + repli local.
+- [ ] Étape 8 : Choix du drone (EF-01 à EF-08) + catalogue Supabase/JSON hors ligne.
+- [ ] Étape 9 : Contrôle avant vol séquentiel (EF-10 à EF-17).
+- [ ] Étape 10 : Scène de vol 2,5D (Takeoff, Farm exploration, Crop scanning, Camera, Landing) + télémétrie + compteurs d'anomalies.
+- [ ] Étape 11 : Historique des vols, rapport détaillé, file hors ligne sans doublon, vue enseignant (EF-115, EF-120 à EF-125).
+- [ ] Étape 12 : Build APK Android (GitHub Actions recommandé sans SDK Android local), tests T-01 à T-28, README final.
 
 ## Erreurs connues / Points de vigilance
 
@@ -75,5 +83,5 @@
 
 ## Prochaine étape
 
-1. Nathan installe `supabase_flutter`, crée `env.json` en local (non suivi par Git), vérifie `flutter analyze`, `flutter test`, teste l'indicateur « Supabase connecté » via Chrome release, puis commit l'étape 5.
-2. Objectif d'aujourd'hui terminé ! Ensuite (selon l'accord de Nathan) : **Authentification Supabase** (inscription, connexion, session persistante — EF-110 à EF-112) ou **Annonce d'anniversaire du 30 décembre** (EF-90 à EF-101, échéance symbolique dans 7 jours !).
+1. Nathan exécute `flutter analyze`, `flutter test`, teste Auth/Profil/Accueil sur Chrome (`--release --dart-define-from-file=env.json`), vérifie `git status` (`env.json` absent), puis commit l'étape 6.
+2. Passer à l'**Étape 7** (après accord de Nathan) : **Annonce d'anniversaire du 30 décembre** (EF-90 à EF-101, priorité haute — soutenance et échéance le 30 déc. !).
