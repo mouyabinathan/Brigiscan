@@ -51,13 +51,12 @@
 - **Étape 7** :
   - Modèle `Announcement` + `AnnouncementRepository` (Supabase public `announcements` → cache local → `assets/data/birthday_default.json`).
   - Séquence animée §5.6 sur 1 `Ticker`, mode sobre, pause/reprise, `FORCE_BIRTHDAY=true` + raccourci Profil, tests validés.
-- **Étape 8 (fichiers créés, en attente de `analyze` / `test` / commit par Nathan)** :
-  - Modèle `DroneModel` (`lib/data/models/drone_model.dart`) avec calcul d'autonomie estimée (§4.1).
-  - `DroneRepository` (Supabase `drones` → cache local → `assets/data/drones_default.json`).
-  - Contrôleur Riverpod avec **Kestrel H6 présélectionné** (EF-06).
-  - Composants réutilisables `StepProgressDots` et `DronePreviewCanvas` (2,5D, 4/6/8 rotors, mode plateforme ou héliport `H`).
-  - Écran `DroneSelectionScreen` + `DroneCard` (EF-01 à EF-08, transitions 400 ms).
-  - Tests unitaires (`test/drone_model_test.dart`) et widget (`test/drone_selection_screen_test.dart`).
+- **Étape 8** :
+  - `DroneModel`, `DroneRepository` (Supabase + cache + JSON), `DroneSelectionScreen`, `DroneCard`, `StepProgressDots`, `DronePreviewCanvas` (2,5D, 4/6/8 rotors, mode héliport `H`), tests validés.
+- **Étape 9 (fichiers créés, en attente de `analyze` / `test` / commit par Nathan)** :
+  - `PreflightController` séquentiel (Batterie `64 %` → Hélices `N/N` → GPS `17 satellites`, seuils EF-17 `< 20 %` / `< 6 sat.`).
+  - `PreflightScreen` sur héliport `H`, bouton **Charger à 100 %** (EF-13), barres de signal GPS, bouton désactivé *Vérification…* puis actif *Décoller →*.
+  - Tests unitaires (`test/preflight_controller_test.dart`) et test widget (`test/preflight_screen_test.dart`).
 - Vérification de compatibilité des packages prévus pour Flutter `3.50.2` / Dart `3.14.2` (notamment migration `material_ui`).
 
 ## Reste à faire
@@ -70,8 +69,8 @@
 - [x] Étape 5 : Connexion Flutter ↔ Supabase sans clé secrète dans Git.
 - [x] Étape 6 : Auth Supabase, Profil et Accueil (EF-110 à EF-114).
 - [x] Étape 7 : Annonce d'anniversaire animée du 30 décembre (EF-90 à EF-101).
-- [ ] Étape 8 : Vérifier `flutter analyze`, `flutter test`, tester le choix du drone et commiter.
-- [ ] Étape 9 : Contrôle avant vol séquentiel (EF-10 à EF-17).
+- [x] Étape 8 : Choix du drone (EF-01 à EF-08) + catalogue Supabase/JSON hors ligne.
+- [ ] Étape 9 : Vérifier `flutter analyze`, `flutter test`, tester le contrôle avant vol et commiter.
 - [ ] Étape 10 : Scène de vol 2,5D (Takeoff, Farm exploration, Crop scanning, Camera, Landing) + télémétrie + compteurs d'anomalies.
 - [ ] Étape 11 : Historique des vols, rapport détaillé, file hors ligne sans doublon, vue enseignant (EF-115, EF-120 à EF-125).
 - [ ] Étape 12 : Build APK Android (GitHub Actions recommandé sans SDK Android local), tests T-01 à T-28, README final.
@@ -86,5 +85,5 @@
 
 ## Prochaine étape
 
-1. Nathan exécute `flutter analyze`, `flutter test`, teste le choix du drone sur Chrome release, puis commit l'étape 8.
-2. Passer à l'**Étape 9** (après accord de Nathan) : **Contrôle avant vol séquentiel** (EF-10 à EF-17) sur héliport `H`.
+1. Nathan exécute `flutter analyze`, `flutter test`, teste le contrôle avant vol dans Chrome release, puis commit l'étape 9.
+2. Passer à l'**Étape 10** (après accord de Nathan) : **Scène de vol 2,5D** (Takeoff, Farm exploration, Crop scanning, Camera, Map, Fly myself, Landing), télémétrie live et compteurs d'anomalies.

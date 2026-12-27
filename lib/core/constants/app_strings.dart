@@ -78,6 +78,21 @@ abstract final class AppStrings {
   static const String preflightTitle = 'Contrôle avant vol';
   static const String preflightSubtitle =
       'Vérifications batterie, hélices et GPS.';
+  static const String batteryLabel = 'Batterie';
+  static const String propellersLabel = 'Hélices';
+  static const String gpsLabel = 'GPS';
+  static const String chargeToFull = 'Charger à 100 %';
+  static const String chargedLabel = 'Batterie chargée';
+  static const String waitingLabel = 'En attente';
+  static const String runningChecks = 'Vérifications en cours…';
+  static const String checkingButton = 'Vérification…';
+  static const String checksPassed = 'Prêt pour le décollage';
+  static const String takeoffAction = 'Décoller';
+  static const String retryChecks = 'Relancer les vérifications';
+  static const String lowBatteryError =
+      'Batterie trop faible (< 20 %). Rechargez le drone avant de décoller.';
+  static const String lowGpsError =
+      'Signal GPS insuffisant (< 6 satellites). Veuillez relancer la recherche.';
 
   static const String flightTitle = 'Simulation de vol';
   static const String flightSubtitle =
