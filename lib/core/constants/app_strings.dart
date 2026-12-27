@@ -70,6 +70,10 @@ abstract final class AppStrings {
   static const String chooseDroneTitle = 'Choisissez votre drone';
   static const String chooseDroneSubtitle =
       'Comparez les modèles et sélectionnez un drone.';
+  static const String closeLabel = 'Fermer';
+  static const String flightUnit = 'min de vol';
+  static const String speedUnit = 'km/h';
+  static const String cameraUnit = 'MP';
 
   static const String preflightTitle = 'Contrôle avant vol';
   static const String preflightSubtitle =

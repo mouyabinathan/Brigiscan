@@ -48,12 +48,16 @@
   - Modèle `UserProfile`, validateurs, `AuthRepository`, `AuthController` Riverpod 3 (cache local + mode invité hors ligne).
   - Écrans `AuthScreen`, `HomeScreen` (EF-114) et `ProfileScreen` (EF-113).
   - Navigation §4.3 (`Splash → Anniversaire (30/12) → Auth / Home`) + tests validés par Nathan.
-- **Étape 7 (fichiers créés, en attente de `analyze` / `test` / commit par Nathan)** :
-  - Modèle `Announcement` (`lib/data/models/announcement.dart`) + `AnnouncementRepository` (Supabase public `announcements` → cache local → `assets/data/birthday_default.json`).
-  - Chronologie animée §5.6 sur 1 seul `Ticker` (`birthday_screen.dart` + `birthday_painter.dart`) : halo, drone jaune + banderole ondulante, titre lettre par lettre, nom avec brillance dorée (*shimmer*), confettis ≤ 150, ballons low-poly, bouquets de particules, date courante et message.
-  - Accessibilité **Réduire les animations**, pause/reprise en arrière-plan sans doublon, `Passer` dès 1 s, `Continuer` à 5 s, pluie de confettis au toucher, sortie en fondu 500 ms.
-  - Mode démonstration `FORCE_BIRTHDAY=true` + raccourci *Aperçu de l'annonce d'anniversaire* dans `ProfileScreen` (EF-99).
-  - Tests unitaires (`test/announcement_test.dart`) et tests widget (`test/birthday_screen_test.dart`, `test/widget_test.dart`).
+- **Étape 7** :
+  - Modèle `Announcement` + `AnnouncementRepository` (Supabase public `announcements` → cache local → `assets/data/birthday_default.json`).
+  - Séquence animée §5.6 sur 1 `Ticker`, mode sobre, pause/reprise, `FORCE_BIRTHDAY=true` + raccourci Profil, tests validés.
+- **Étape 8 (fichiers créés, en attente de `analyze` / `test` / commit par Nathan)** :
+  - Modèle `DroneModel` (`lib/data/models/drone_model.dart`) avec calcul d'autonomie estimée (§4.1).
+  - `DroneRepository` (Supabase `drones` → cache local → `assets/data/drones_default.json`).
+  - Contrôleur Riverpod avec **Kestrel H6 présélectionné** (EF-06).
+  - Composants réutilisables `StepProgressDots` et `DronePreviewCanvas` (2,5D, 4/6/8 rotors, mode plateforme ou héliport `H`).
+  - Écran `DroneSelectionScreen` + `DroneCard` (EF-01 à EF-08, transitions 400 ms).
+  - Tests unitaires (`test/drone_model_test.dart`) et widget (`test/drone_selection_screen_test.dart`).
 - Vérification de compatibilité des packages prévus pour Flutter `3.50.2` / Dart `3.14.2` (notamment migration `material_ui`).
 
 ## Reste à faire
@@ -65,10 +69,8 @@
 - [x] Étape 4 : Projet Supabase gratuit, schéma SQL, RLS, `seed.sql` et JSON locaux de repli.
 - [x] Étape 5 : Connexion Flutter ↔ Supabase sans clé secrète dans Git.
 - [x] Étape 6 : Auth Supabase, Profil et Accueil (EF-110 à EF-114).
-- [ ] Étape 7 : Vérifier `flutter analyze`, `flutter test`, tester l'annonce d'anniversaire (Profil → Aperçu ou `FORCE_BIRTHDAY=true`), puis commiter.
-
-### Priorités urgentes (J-3 avant le 30 décembre 2026 à 23h59)
-- [ ] Étape 8 : Choix du drone (EF-01 à EF-08) + catalogue Supabase/JSON hors ligne.
+- [x] Étape 7 : Annonce d'anniversaire animée du 30 décembre (EF-90 à EF-101).
+- [ ] Étape 8 : Vérifier `flutter analyze`, `flutter test`, tester le choix du drone et commiter.
 - [ ] Étape 9 : Contrôle avant vol séquentiel (EF-10 à EF-17).
 - [ ] Étape 10 : Scène de vol 2,5D (Takeoff, Farm exploration, Crop scanning, Camera, Landing) + télémétrie + compteurs d'anomalies.
 - [ ] Étape 11 : Historique des vols, rapport détaillé, file hors ligne sans doublon, vue enseignant (EF-115, EF-120 à EF-125).
@@ -84,5 +86,5 @@
 
 ## Prochaine étape
 
-1. Nathan exécute `flutter analyze`, `flutter test`, teste l'annonce dans Chrome (`--dart-define=FORCE_BIRTHDAY=true` ou via Profil → Aperçu), puis commit l'étape 7.
-2. Passer à l'**Étape 8** (après accord de Nathan) : **Choix du drone** (EF-01 à EF-08) avec catalogue Supabase + repli JSON local.
+1. Nathan exécute `flutter analyze`, `flutter test`, teste le choix du drone sur Chrome release, puis commit l'étape 8.
+2. Passer à l'**Étape 9** (après accord de Nathan) : **Contrôle avant vol séquentiel** (EF-10 à EF-17) sur héliport `H`.
