@@ -8,7 +8,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/constants/app_routes.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../data/models/announcement.dart';
 import '../../auth/presentation/auth_controller.dart';
+import '../../birthday/data/announcement_repository.dart';
 import '../../birthday/domain/birthday_rule.dart';
 import 'widgets/brigi_drone_logo.dart';
 
@@ -60,6 +62,12 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     });
 
     _controller.forward();
+    // Préchargement non bloquant de l'annonce depuis Supabase / cache / défaut (EF-101).
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        ref.read(announcementProvider);
+      }
+    });
   }
 
   @override
@@ -83,9 +91,14 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     _hasNavigated = true;
 
     final now = ref.read(currentDateProvider)();
+    final announcement =
+        ref.read(announcementProvider).value ?? Announcement.fallback;
     final showBirthday = shouldShowBirthday(
       now,
       forceShow: kForceShowBirthday,
+      enabled: announcement.enabled,
+      month: announcement.month,
+      day: announcement.day,
     );
 
     if (showBirthday) {

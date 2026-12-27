@@ -191,6 +191,19 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   },
                 ),
               ),
+              SizedBox(height: 12.h),
+              Card(
+                child: ListTile(
+                  leading: Icon(
+                    Icons.celebration_rounded,
+                    color: theme.colorScheme.secondary,
+                  ),
+                  title: const Text(AppStrings.previewBirthday),
+                  subtitle: const Text(AppStrings.previewBirthdaySubtitle),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.go(AppRoutes.birthday),
+                ),
+              ),
               SizedBox(height: 20.h),
               SizedBox(
                 height: 52.h.clamp(48.0, 60.0),

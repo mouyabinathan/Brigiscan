@@ -44,15 +44,16 @@
   - `lib/data/remote/supabase_service.dart` (initialisation non bloquante hors ligne avec `publishableKey`, `checkHealth` léger limit 1 timeout 5 s, providers Riverpod).
   - Indicateur discret d'état Supabase sur `HomeScreen` + tests unitaires `test/supabase_config_test.dart`.
   - Validé et fonctionnel avec le vrai projet Supabase.
-- **Étape 6 (fichiers créés, en attente de `analyze` / `test` / commit par Nathan)** :
-  - Modèle `UserProfile` (`lib/data/models/user_profile.dart`) et rôles (`Étudiant`, `Enseignant`, `Administrateur`).
-  - Validation e-mail / mot de passe ≥ 8 caractères et traduction des erreurs Supabase en français (`auth_validators.dart`).
-  - `AuthRepository` (`auth_repository.dart`) et `AuthController` Riverpod 3 (`auth_controller.dart`) avec session persistante, cache local du profil et mode invité hors ligne (§2.1 / §8).
-  - Écran `AuthScreen` (onglets Connexion / Inscription / Mot de passe oublié + bouton *Continuer hors ligne*).
-  - Écran `HomeScreen` complet (EF-114) avec salutation, carte *Brigi+ Scan*, accès *Nouveau vol*, *Mes vols*, *Profil* et badge Supabase.
-  - Écran `ProfileScreen` (EF-113) : édition du nom affiché, rôle, interrupteur thème sombre, déconnexion.
-  - Navigation mise à jour (§4.3) : `Splash → Anniversaire (30/12) → Auth` (si non connecté) ou `Home` (si connecté).
-  - Tests unitaires (`test/auth_validators_test.dart`) et tests widget mis à jour (`test/widget_test.dart`).
+- **Étape 6** :
+  - Modèle `UserProfile`, validateurs, `AuthRepository`, `AuthController` Riverpod 3 (cache local + mode invité hors ligne).
+  - Écrans `AuthScreen`, `HomeScreen` (EF-114) et `ProfileScreen` (EF-113).
+  - Navigation §4.3 (`Splash → Anniversaire (30/12) → Auth / Home`) + tests validés par Nathan.
+- **Étape 7 (fichiers créés, en attente de `analyze` / `test` / commit par Nathan)** :
+  - Modèle `Announcement` (`lib/data/models/announcement.dart`) + `AnnouncementRepository` (Supabase public `announcements` → cache local → `assets/data/birthday_default.json`).
+  - Chronologie animée §5.6 sur 1 seul `Ticker` (`birthday_screen.dart` + `birthday_painter.dart`) : halo, drone jaune + banderole ondulante, titre lettre par lettre, nom avec brillance dorée (*shimmer*), confettis ≤ 150, ballons low-poly, bouquets de particules, date courante et message.
+  - Accessibilité **Réduire les animations**, pause/reprise en arrière-plan sans doublon, `Passer` dès 1 s, `Continuer` à 5 s, pluie de confettis au toucher, sortie en fondu 500 ms.
+  - Mode démonstration `FORCE_BIRTHDAY=true` + raccourci *Aperçu de l'annonce d'anniversaire* dans `ProfileScreen` (EF-99).
+  - Tests unitaires (`test/announcement_test.dart`) et tests widget (`test/birthday_screen_test.dart`, `test/widget_test.dart`).
 - Vérification de compatibilité des packages prévus pour Flutter `3.50.2` / Dart `3.14.2` (notamment migration `material_ui`).
 
 ## Reste à faire
@@ -63,10 +64,10 @@
 - [x] Étape 3 : Écran de démarrage Splash et règle annuelle d'anniversaire (`bfcdc6c`).
 - [x] Étape 4 : Projet Supabase gratuit, schéma SQL, RLS, `seed.sql` et JSON locaux de repli.
 - [x] Étape 5 : Connexion Flutter ↔ Supabase sans clé secrète dans Git.
-- [ ] Étape 6 : Vérifier `flutter analyze`, `flutter test`, tester Auth/Profil/Accueil sur Chrome release, puis commiter.
+- [x] Étape 6 : Auth Supabase, Profil et Accueil (EF-110 à EF-114).
+- [ ] Étape 7 : Vérifier `flutter analyze`, `flutter test`, tester l'annonce d'anniversaire (Profil → Aperçu ou `FORCE_BIRTHDAY=true`), puis commiter.
 
 ### Priorités urgentes (J-3 avant le 30 décembre 2026 à 23h59)
-- [ ] Étape 7 : Annonce d'anniversaire animée du 30 décembre (EF-90 à EF-101) avec lecture `announcements` + repli local.
 - [ ] Étape 8 : Choix du drone (EF-01 à EF-08) + catalogue Supabase/JSON hors ligne.
 - [ ] Étape 9 : Contrôle avant vol séquentiel (EF-10 à EF-17).
 - [ ] Étape 10 : Scène de vol 2,5D (Takeoff, Farm exploration, Crop scanning, Camera, Landing) + télémétrie + compteurs d'anomalies.
@@ -83,5 +84,5 @@
 
 ## Prochaine étape
 
-1. Nathan exécute `flutter analyze`, `flutter test`, teste Auth/Profil/Accueil sur Chrome (`--release --dart-define-from-file=env.json`), vérifie `git status` (`env.json` absent), puis commit l'étape 6.
-2. Passer à l'**Étape 7** (après accord de Nathan) : **Annonce d'anniversaire du 30 décembre** (EF-90 à EF-101, priorité haute — soutenance et échéance le 30 déc. !).
+1. Nathan exécute `flutter analyze`, `flutter test`, teste l'annonce dans Chrome (`--dart-define=FORCE_BIRTHDAY=true` ou via Profil → Aperçu), puis commit l'étape 7.
+2. Passer à l'**Étape 8** (après accord de Nathan) : **Choix du drone** (EF-01 à EF-08) avec catalogue Supabase + repli JSON local.

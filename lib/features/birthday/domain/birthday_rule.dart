@@ -6,8 +6,12 @@ final currentDateProvider = Provider<DateTime Function()>((ref) {
 });
 
 /// Local demo flag to display the birthday announcement on any date (EF-99).
-/// Must remain false by default in normal usage.
-const bool kForceShowBirthday = false;
+/// Defaults to false. Can be enabled for demos using:
+/// `flutter run --dart-define=FORCE_BIRTHDAY=true`
+const bool kForceShowBirthday = bool.fromEnvironment(
+  'FORCE_BIRTHDAY',
+  defaultValue: false,
+);
 
 /// Returns true when the annual birthday announcement should be displayed (§4.6).
 ///

@@ -35,4 +35,6 @@ abstract final class AppColors {
   // Drone illustration details (§5.4)
   static const Color droneArm = Color(0xFF24322B);
   static const Color droneLightHighlight = Color(0xFFFFD166);
+  static const Color birthdayGoldDark = Color(0xFFC98A00);
+  static const Color birthdayTextInk = Color(0xFF1A2E23);
 }

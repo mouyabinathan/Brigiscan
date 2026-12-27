@@ -96,4 +96,7 @@ abstract final class AppStrings {
   static const String birthdayRecipient = 'Monsieur Gaëtan MVIBUNDULU';
   static const String birthdayMessage =
       "Toute l'équipe Brigi+ Scan vous souhaite une merveilleuse journée.";
+  static const String previewBirthday = "Aperçu de l'annonce d'anniversaire";
+  static const String previewBirthdaySubtitle =
+      'Mode démonstration pour la soutenance';
 }
