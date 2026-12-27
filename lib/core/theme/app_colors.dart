@@ -37,4 +37,15 @@ abstract final class AppColors {
   static const Color droneLightHighlight = Color(0xFFFFD166);
   static const Color birthdayGoldDark = Color(0xFFC98A00);
   static const Color birthdayTextInk = Color(0xFF1A2E23);
+
+  // Low-poly 2.5D farm scene palette (§5.4)
+  static const Color fieldGrassLight = Color(0xFFA8D49E);
+  static const Color fieldGrassDark = Color(0xFF8EC285);
+  static const Color wheatGold = Color(0xFFD9B64E);
+  static const Color wheatRow = Color(0xFFC49E38);
+  static const Color dirtPath = Color(0xFFD8C7A3);
+  static const Color pondBlue = Color(0xFF5FB0DF);
+  static const Color treeFoliage = Color(0xFF3E7B54);
+  static const Color treeShadow = Color(0xFF2B593B);
+  static const Color cameraBackdrop = Color(0xFF10201C);
 }
