@@ -1,0 +1,105 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Installer Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.50.2"
+          cache: true
+
+      - name: Récupérer les dépendances
+        run: flutter pub get
+
+      - name: Analyser le code
+        run: flutter analyze
+
+      - name: Exécuter les tests
+        run: flutter test
+
+      - name: Valider la configuration Supabase
+        env:
+          ENV_JSON: ${{ secrets.ENV_JSON }}
+        run: |
+          python - <<'PY'
+          import base64
+          import json
+          import os
+          from pathlib import Path
+          from urllib.parse import urlparse
+
+          raw = os.environ.get("ENV_JSON", "")
+          if not raw:
+              raise SystemExit("Le secret GitHub Actions ENV_JSON est absent.")
+
+          try:
+              config = json.loads(raw)
+          except json.JSONDecodeError:
+              raise SystemExit("ENV_JSON doit contenir un objet JSON valide.")
+
+          expected = {"SUPABASE_URL", "SUPABASE_ANON_KEY"}
+          if not isinstance(config, dict) or set(config) != expected:
+              raise SystemExit(
+                  "ENV_JSON doit contenir uniquement SUPABASE_URL et "
+                  "SUPABASE_ANON_KEY."
+              )
+
+          url = config["SUPABASE_URL"]
+          key = config["SUPABASE_ANON_KEY"]
+          if not isinstance(url, str) or urlparse(url).scheme != "https" or not urlparse(url).netloc:
+              raise SystemExit("SUPABASE_URL doit être une URL HTTPS valide.")
+          if not isinstance(key, str) or not key.strip():
+              raise SystemExit("SUPABASE_ANON_KEY doit être renseignée.")
+
+          if key.startswith("sb_publishable_"):
+              pass
+          elif key.startswith("sb_secret_"):
+              raise SystemExit("Une clé Supabase secrète est interdite dans l'application.")
+          else:
+              parts = key.split(".")
+              if len(parts) != 3:
+                  raise SystemExit(
+                      "La clé doit être une clé publishable ou un JWT anon Supabase."
+                  )
+              try:
+                  payload = parts[1] + "=" * (-len(parts[1]) % 4)
+                  claims = json.loads(base64.urlsafe_b64decode(payload))
+              except (ValueError, json.JSONDecodeError):
+                  raise SystemExit("Le JWT Supabase fourni est invalide.")
+              if claims.get("role") != "anon":
+                  raise SystemExit("Seule une clé Supabase de rôle anon est autorisée.")
+
+          output = Path(os.environ["RUNNER_TEMP"]) / "supabase-env.json"
+          output.write_text(json.dumps(config), encoding="utf-8")
+          PY
+
+      - name: Construire l'APK Android
+        run: flutter build apk --release --dart-define-from-file="$RUNNER_TEMP/supabase-env.json"
+
+      - name: Publier l'APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: brigi-plus-scan-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 14

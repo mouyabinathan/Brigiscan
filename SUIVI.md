@@ -55,13 +55,20 @@
   - `DroneModel`, `DroneRepository` (Supabase + cache + JSON), `DroneSelectionScreen`, `DroneCard`, `StepProgressDots`, `DronePreviewCanvas` (2,5D, 4/6/8 rotors, mode héliport `H`), tests validés.
 - **Étape 9** :
   - `PreflightController` séquentiel (Batterie → Hélices → GPS, seuils EF-17) + `PreflightScreen` sur héliport `H`, tests validés.
-- **Étape 10 (fichiers créés, en attente de `analyze` / `test` / commit par Nathan)** :
+- **Étape 10 (commitée dans `da5c3c4`)** :
   - Modèles `FarmModel` (`farm_model.dart`) et `FlightRecord` / `DetectionRecord` + UUID v4 client (`flight_record.dart`).
   - `FarmRepository` (Supabase `farms` → cache local → `assets/data/farm_default.json`).
   - Machine à états complète (`flight_state.dart`, `flight_controller.dart`) : Takeoff → Exploration → Scanning (faisceau cyan + anomalies + compteurs) → Manual (joysticks) → Landing (auto à ≤ 10 %) → Finished.
   - Scène 2,5D interactive (`flight_scene_painter.dart`) avec 3 vues (`Suivi`, `Caméra` + viseur `REC`, `Carte`), gestes drag/pinch + zoom `+`/`−`, vitesse `0.5x–4x`, abandon confirmé, pause/reprise, et écran `FlightReportView` (EF-83).
   - Tests unitaires (`test/flight_controller_test.dart`) et widget (`test/flight_screen_test.dart`).
 - Vérification de compatibilité des packages prévus pour Flutter `3.50.2` / Dart `3.14.2` (notamment migration `material_ui`).
+- **Préparation APK Android via GitHub Actions** :
+  - Workflow `.github/workflows/android-apk.yml` : Flutter `3.50.2`, `flutter analyze`, `flutter test`, build APK release et publication comme artefact.
+  - La configuration est fournie uniquement par le secret GitHub Actions `ENV_JSON`; le workflow rejette toute configuration autre que `SUPABASE_URL` et une clé `anon`/`publishable`, notamment `service_role`.
+  - Permission Internet ajoutée au manifeste Android principal.
+  - Dépendances `pdf` et `printing` déclarées pour le générateur de rapport PDF déjà présent.
+  - L'APK est signé avec la clé de débogage du projet : prévu pour les tests, pas pour une publication Play Store.
+  - Validation locale : `flutter analyze` sans problème et `flutter test` réussi (32 tests).
 
 ## Reste à faire
 
@@ -75,9 +82,11 @@
 - [x] Étape 7 : Annonce d'anniversaire animée du 30 décembre (EF-90 à EF-101).
 - [x] Étape 8 : Choix du drone (EF-01 à EF-08) + catalogue Supabase/JSON hors ligne.
 - [x] Étape 9 : Contrôle avant vol séquentiel (EF-10 à EF-17).
-- [ ] Étape 10 : Vérifier `flutter analyze`, `flutter test`, tester le vol complet dans Chrome release, puis commiter.
+- [x] Étape 10 : Code du vol commité (`da5c3c4`).
+- [x] Vérification de l'étape 10 : `flutter analyze` et `flutter test` réussis (32 tests).
+- [ ] Vérification manuelle restante : tester le vol complet dans Chrome release.
 - [ ] Étape 11 : Historique des vols, rapport détaillé, file hors ligne sans doublon, vue enseignant (EF-115, EF-120 à EF-125).
-- [ ] Étape 12 : Build APK Android (GitHub Actions recommandé sans SDK Android local), tests T-01 à T-28, README final.
+- [ ] Étape 12 : Configurer le secret GitHub `ENV_JSON`, lancer le workflow Android APK, puis effectuer les tests T-01 à T-28 et finaliser le README.
 
 ## Erreurs connues / Points de vigilance
 
@@ -89,5 +98,6 @@
 
 ## Prochaine étape
 
-1. Nathan exécute `flutter analyze`, `flutter test`, teste le parcours de vol complet (Suivi, Caméra, Carte, Piloter, Atterrir → Rapport), puis commit l'étape 10.
-2. Passer à l'**Étape 11** (après accord de Nathan) : **Historique des vols, persistance Supabase, file de synchronisation hors ligne sans doublon et vue enseignant en lecture seule** (EF-115, EF-120 à EF-125).
+1. Configurer dans les paramètres GitHub le secret Actions `ENV_JSON` au format de `env.example.json`, avec uniquement l'URL Supabase et la clé publique `anon`/`publishable` (jamais `service_role`).
+2. Après accord de Nathan, commiter et pousser la préparation Android, puis vérifier l'exécution du workflow et télécharger l'APK depuis les artefacts de l'exécution.
+3. L'étape 11 (historique des vols, persistance Supabase, synchronisation hors ligne et vue enseignant) n'est pas commencée.
